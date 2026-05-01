@@ -53,8 +53,6 @@ replay_pid*
 # Arquivo de propriedades com secrets — NUNCA commitar
 application-dev.properties
 application-prod.properties
-application-dev.yml
-application-prod.yml
 
 # Variáveis de ambiente
 .env
@@ -190,6 +188,7 @@ spring.log
 # Arquivos de patch
 *.orig
 *.patch
+.factorypath
 
 # Chaves e certificados — NUNCA commitar
 *.pem
