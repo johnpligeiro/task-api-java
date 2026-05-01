@@ -1,0 +1,200 @@
+# ─────────────────────────────────────────────
+#  .gitignore — Java Spring Boot + Maven + Eclipse
+#  Projeto: task-api
+# ─────────────────────────────────────────────
+
+
+# ══════════════════════════════════════════════
+#  JAVA
+# ══════════════════════════════════════════════
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Diretórios de build
+target/
+out/
+build/
+
+# Logs de crash da JVM
+hs_err_pid*
+replay_pid*
+
+
+# ══════════════════════════════════════════════
+#  MAVEN
+# ══════════════════════════════════════════════
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Cache local do Maven (não commitar o repositório local)
+.m2/
+
+# Relatórios de teste Maven Surefire
+**/surefire-reports/
+
+# Relatórios de cobertura (JaCoCo)
+**/jacoco.exec
+**/jacoco-ut/
+**/jacoco-it/
+
+
+# ══════════════════════════════════════════════
+#  SPRING BOOT
+# ══════════════════════════════════════════════
+
+# Arquivo de propriedades com secrets — NUNCA commitar
+application-dev.properties
+application-prod.properties
+application-dev.yml
+application-prod.yml
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.dev
+.env.prod
+.env.*.local
+
+# Diretório de upload de arquivos (se houver)
+uploads/
+
+
+# ══════════════════════════════════════════════
+#  ECLIPSE
+# ══════════════════════════════════════════════
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+
+# Eclipse Launch Configurations (opcional: remova o ! se quiser commitar)
+*.launch
+!.run/
+
+# Eclipse Buildship (Gradle plugin, caso use)
+.gradle
+.gradletasknamecache
+
+
+# ══════════════════════════════════════════════
+#  IntelliJ IDEA (caso alguém do time use)
+# ══════════════════════════════════════════════
+.idea/
+*.iws
+*.iml
+*.ipr
+
+
+# ══════════════════════════════════════════════
+#  VS CODE (caso alguém do time use)
+# ══════════════════════════════════════════════
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+
+# ══════════════════════════════════════════════
+#  DOCKER
+# ══════════════════════════════════════════════
+
+# Nunca commitar override com secrets
+docker-compose.override.yml
+docker-compose.prod.yml
+
+
+# ══════════════════════════════════════════════
+#  BANCO DE DADOS
+# ══════════════════════════════════════════════
+
+# Dumps e backups locais
+*.sql.bak
+*.dump
+*.backup
+dump.sql
+
+# H2 (banco em arquivo para testes)
+*.db
+*.mv.db
+*.trace.db
+
+
+# ══════════════════════════════════════════════
+#  SISTEMA OPERACIONAL
+# ══════════════════════════════════════════════
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.nfs*
+
+
+# ══════════════════════════════════════════════
+#  LOGS
+# ══════════════════════════════════════════════
+*.log
+logs/
+log/
+spring.log
+
+
+# ══════════════════════════════════════════════
+#  TESTES E COBERTURA
+# ══════════════════════════════════════════════
+
+# Relatórios gerados (podem ser regenerados pelo Maven)
+**/test-results/
+**/test-output/
+
+# SonarQube
+.sonar/
+.sonarqube/
+
+
+# ══════════════════════════════════════════════
+#  MISC
+# ══════════════════════════════════════════════
+
+# Arquivos de patch
+*.orig
+*.patch
+
+# Chaves e certificados — NUNCA commitar
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
