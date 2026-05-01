@@ -98,7 +98,7 @@ class AuthServiceTest {
         when(userRepository.findByEmail("joao@email.com")).thenReturn(Optional.of(user));
         when(jwtService.generateToken(any(), any(), any())).thenReturn("token.jwt");
         when(userMapper.toResponse(any())).thenReturn(null);
-        doNothing().when(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+        when(authenticationManager.authenticate(any())).thenReturn(null);
 
         AuthResponse response = authService.login(request);
 
