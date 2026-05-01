@@ -1,0 +1,350 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-01T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v9.0.0",
+  "resources": [
+    {
+      "_id": "wrk_task_api",
+      "_type": "workspace",
+      "name": "Task API",
+      "description": "API REST de Gerenciamento de Tarefas — Java Spring Boot 4",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_task_api",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080/api/v1",
+        "token": ""
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_task_api",
+      "name": "🔐 Auth",
+      "description": "Registro e login de usuários"
+    },
+    {
+      "_id": "fld_users",
+      "_type": "request_group",
+      "parentId": "wrk_task_api",
+      "name": "👤 Users",
+      "description": "Gerenciamento de usuários"
+    },
+    {
+      "_id": "fld_tasks",
+      "_type": "request_group",
+      "parentId": "wrk_task_api",
+      "name": "✅ Tasks",
+      "description": "Gerenciamento de tarefas"
+    },
+
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao@email.com\",\n  \"password\": \"senha123\"\n}"
+      },
+      "description": "Registra novo usuário com role USER"
+    },
+    {
+      "_id": "req_register_admin",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register (Admin seed)",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@email.com\",\n  \"password\": \"admin123\"\n}"
+      },
+      "description": "Registra usuário que será promovido a ADMIN"
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"joao@email.com\",\n  \"password\": \"senha123\"\n}"
+      },
+      "description": "Autentica usuário — copie o accessToken e cole na variável token do environment"
+    },
+    {
+      "_id": "req_login_admin",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login (Admin)",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@email.com\",\n  \"password\": \"admin123\"\n}"
+      },
+      "description": "Login do admin"
+    },
+
+    {
+      "_id": "req_users_list",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "List All Users [ADMIN]",
+      "method": "GET",
+      "url": "{{ base_url }}/users",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Lista todos os usuários ativos — requer role ADMIN"
+    },
+    {
+      "_id": "req_users_get",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Get User by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/users/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Busca usuário por ID — ADMIN ou próprio usuário"
+    },
+    {
+      "_id": "req_users_update",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Update User",
+      "method": "PUT",
+      "url": "{{ base_url }}/users/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"João Silva Atualizado\",\n  \"password\": \"novaSenha123\"\n}"
+      },
+      "description": "Atualiza nome e senha — ADMIN ou próprio usuário"
+    },
+    {
+      "_id": "req_users_delete",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Delete User (soft) [ADMIN]",
+      "method": "DELETE",
+      "url": "{{ base_url }}/users/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Soft delete — seta active=false. Requer ADMIN"
+    },
+    {
+      "_id": "req_users_role",
+      "_type": "request",
+      "parentId": "fld_users",
+      "name": "Update Role [ADMIN]",
+      "method": "PATCH",
+      "url": "{{ base_url }}/users/COLE-O-UUID-AQUI/role",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"role\": \"ADMIN\"\n}"
+      },
+      "description": "Promove ou rebaixa role do usuário. Requer ADMIN"
+    },
+
+    {
+      "_id": "req_tasks_list",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "List Tasks",
+      "method": "GET",
+      "url": "{{ base_url }}/tasks",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "USER vê apenas suas tarefas. ADMIN vê todas"
+    },
+    {
+      "_id": "req_tasks_get",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Get Task by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/tasks/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Busca tarefa por ID — dono ou ADMIN"
+    },
+    {
+      "_id": "req_tasks_create",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Create Task",
+      "method": "POST",
+      "url": "{{ base_url }}/tasks",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Implementar testes unitários\",\n  \"description\": \"Cobertura mínima de 80% nos services\",\n  \"status\": \"PENDING\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2026-12-31\"\n}"
+      },
+      "description": "Cria tarefa associada ao usuário autenticado"
+    },
+    {
+      "_id": "req_tasks_create_minimal",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Create Task (minimal)",
+      "method": "POST",
+      "url": "{{ base_url }}/tasks",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Tarefa simples\",\n  \"status\": \"PENDING\",\n  \"priority\": \"LOW\"\n}"
+      },
+      "description": "Cria tarefa apenas com campos obrigatórios"
+    },
+    {
+      "_id": "req_tasks_update",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Update Task",
+      "method": "PUT",
+      "url": "{{ base_url }}/tasks/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Implementar testes unitários (atualizado)\",\n  \"description\": \"Cobertura mínima de 90%\",\n  \"status\": \"IN_PROGRESS\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2026-12-31\"\n}"
+      },
+      "description": "Atualiza todos os campos da tarefa — dono ou ADMIN"
+    },
+    {
+      "_id": "req_tasks_status",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Update Task Status",
+      "method": "PATCH",
+      "url": "{{ base_url }}/tasks/COLE-O-UUID-AQUI/status",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"DONE\"\n}"
+      },
+      "description": "Atualiza apenas o status. Valores: PENDING | IN_PROGRESS | DONE"
+    },
+    {
+      "_id": "req_tasks_delete",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "Delete Task",
+      "method": "DELETE",
+      "url": "{{ base_url }}/tasks/COLE-O-UUID-AQUI",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Remove tarefa permanentemente — dono ou ADMIN"
+    },
+
+    {
+      "_id": "req_validation_error",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "⚠ Validation Error (teste 400)",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"\",\n  \"email\": \"email-invalido\",\n  \"password\": \"123\"\n}"
+      },
+      "description": "Testa retorno 400 com lista de erros de validação"
+    },
+    {
+      "_id": "req_duplicate_email",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "⚠ Duplicate Email (teste 409)",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Outro Usuário\",\n  \"email\": \"joao@email.com\",\n  \"password\": \"senha123\"\n}"
+      },
+      "description": "Testa retorno 409 ao tentar cadastrar email já existente"
+    },
+    {
+      "_id": "req_unauthorized",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "⚠ No Token (teste 401)",
+      "method": "GET",
+      "url": "{{ base_url }}/tasks",
+      "headers": [],
+      "body": { "mimeType": "application/json" },
+      "description": "Testa retorno 401 sem token de autenticação"
+    },
+    {
+      "_id": "req_not_found",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "⚠ Not Found (teste 404)",
+      "method": "GET",
+      "url": "{{ base_url }}/tasks/00000000-0000-0000-0000-000000000000",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json" },
+      "description": "Testa retorno 404 com UUID inexistente"
+    }
+  ]
+}
