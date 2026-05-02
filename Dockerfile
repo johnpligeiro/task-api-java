@@ -1,7 +1,10 @@
-SPRING_PROFILES_ACTIVE=prod
-  DB_URL=jdbc:postgresql://<render-db-host>:5432/task_db
-  DB_USERNAME=postgres
-  DB_PASSWORD=<gerado pelo render>
-  JWT_SECRET=sua-chave-longa-aqui
-  JWT_EXPIRATION=86400000
-  
+FROM eclipse-temurin:25-jdk-alpine AS build
+WORKDIR /app
+COPY . .
+RUN ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:25-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
