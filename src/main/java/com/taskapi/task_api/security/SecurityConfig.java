@@ -85,7 +85,13 @@ public class SecurityConfig {
             "https://task-api-frontend-vercel.vercel.app"
         ));
         config.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
-        config.setAllowedHeaders(List.of("*"));
+        config.setAllowedHeaders(List.of(
+        	    "Authorization",
+        	    "Content-Type",
+        	    "Accept",
+        	    "Origin",
+        	    "X-Requested-With"
+        	));
         config.setAllowCredentials(true);
         return new UrlBasedCorsConfigurationSource() {{
             registerCorsConfiguration("/**", config);
