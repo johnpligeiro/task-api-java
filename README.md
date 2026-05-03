@@ -2,6 +2,23 @@
 
 API REST para gerenciamento de tarefas com autenticação JWT, controle de acesso por roles e documentação Swagger.
 
+## 🌐 Demo
+
+Acesse:
+**[https://task-api-frontend-vercel.vercel.app](https://task-api-frontend-vercel.vercel.app)**
+
+
+> [!WARNING]
+> **Tempo de inicialização — leia antes de testar**
+>
+> A API está hospedada no plano gratuito do [Render](https://render.com), que hiberna o servidor após **1 hora de inatividade**.
+>
+> Na primeira requisição após esse período, a aplicação pode levar **até 1 minuto para responder** enquanto o servidor é reiniciado. Isso é esperado e não indica erro.
+>
+> **Após a inicialização, a aplicação responde normalmente.** Basta aguardar o carregamento inicial e seguir usando sem interrupções.
+
+---
+
 ---
 
 ## Sumário
@@ -21,22 +38,34 @@ API REST para gerenciamento de tarefas com autenticação JWT, controle de acess
 
 ---
 
-## Tecnologias
+## 🛠️ Tecnologias
 
-| Tecnologia | Versão |
-|---|---|
-| Java | 25 (LTS) |
-| Spring Boot | 4.0.6 |
-| Spring Security | 7.x |
-| Spring Data JPA + Hibernate | 7.x |
-| PostgreSQL | 16 |
-| JWT (jjwt) | 0.12.6 |
-| JUnit 5 + Mockito | — |
-| Springdoc OpenAPI | 2.8.8 |
-| Maven | — |
-| Docker + Docker Compose | — |
+### Backend
+![Java](https://img.shields.io/badge/Java_25-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=flat&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security_7-6DB33F?style=flat&logo=springsecurity&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+
+### Frontend
+![React](https://img.shields.io/badge/React_19-61DAFB?style=flat&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+
+### Deploy
+![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
 ---
+
+## 📁 Repositórios
+
+| Projeto | Repositório |
+|---|---|
+| Backend (Java + Spring Boot) | [task-api-render](https://github.com/johnpligeiro/task-api-java) |
+| Frontend (React + TypeScript) | [task-api-frontend-vercel](https://github.com/johnpligeiro/task-api-frontend) |
+
 
 ## Requisitos
 
